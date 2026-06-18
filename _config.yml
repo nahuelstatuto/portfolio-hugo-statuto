@@ -1,0 +1,13 @@
+title: Hugo Statuto Portfolio
+email: hugostatuto@gmail.com
+description: >-
+  Portfolio visual de proyectos de arquitectura, jefatura de obra y project & construction management.
+baseurl: "/portfolio-hugo-statuto" # cambiar por "" si se publica en usuario.github.io
+url: "" # completar cuando exista la URL pública
+lang: es
+collections:
+  projects:
+    output: true
+    permalink: /proyectos/:name/
+markdown: kramdown
+plugins: []

@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<article class="project-page">
+  <section class="project-hero">
+    <div>
+      <a class="backlink" href="{{ '/' | relative_url }}#proyectos">← Volver a proyectos</a>
+      <p class="eyebrow">{{ page.category }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="subtitle">{{ page.subtitle }}</p>
+    </div>
+    {% if page.cover %}
+      <img class="hero-image" src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
+    {% endif %}
+  </section>
+
+  <section class="project-detail-grid">
+    <div class="project-summary">
+      <h2>Descripción</h2>
+      <p>{{ page.summary }}</p>
+      <h2>Responsabilidades principales</h2>
+      <ul>
+        {% for item in page.bullets %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    <aside class="project-facts">
+      <dl>
+        <dt>Año</dt><dd>{{ page.year }}</dd>
+        <dt>Ubicación</dt><dd>{{ page.location }}</dd>
+        <dt>Empresa</dt><dd>{{ page.company }}</dd>
+        <dt>Cliente</dt><dd>{{ page.client }}</dd>
+        <dt>Cargo</dt><dd>{{ page.role }}</dd>
+        <dt>Magnitud</dt><dd>{{ page.area }}</dd>
+      </dl>
+    </aside>
+  </section>
+
+  {% if page.images and page.images.size > 0 %}
+  <section class="gallery-section">
+    <h2>Galería</h2>
+    <div class="gallery">
+      {% for image in page.images %}
+        <a href="{{ image | relative_url }}" target="_blank" rel="noopener">
+          <img src="{{ image | relative_url }}" alt="{{ page.title }} — imagen {{ forloop.index }}" loading="lazy">
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>

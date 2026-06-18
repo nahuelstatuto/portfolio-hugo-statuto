@@ -1,0 +1,53 @@
+---
+layout: default
+title: Portfolio visual
+---
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Arquitectura · Jefatura de obra · Construction Management</p>
+    <h1>Hugo Statuto</h1>
+    <p class="lead">Arquitecto y jefe de obra senior con más de veinte años de experiencia en edificación, rehabilitación, demolición, residencial, retail, edificios singulares e infraestructuras técnicas.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#proyectos">Ver proyectos</a>
+      <a class="button" href="{{ '/cv/Hugo_Statuto_CV_2paginas_alineado.pdf' | relative_url }}">Descargar CV</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div>
+    <h2>Perfil profesional</h2>
+    <p>Perfil orientado a la gestión integral de obra: planificación, coordinación de industriales, control técnico y económico, seguimiento de licencias, relación con cliente y resolución de incidencias en proyectos de alta exigencia.</p>
+  </div>
+  <div class="stats">
+    <div><strong>20+</strong><span>años de experiencia</span></div>
+    <div><strong>10</strong><span>proyectos destacados</span></div>
+    <div><strong>BCN</strong><span>base profesional</span></div>
+  </div>
+</section>
+
+<section id="proyectos" class="projects-section">
+  <div class="section-heading">
+    <p class="eyebrow">Selección de obras</p>
+    <h2>Proyectos destacados</h2>
+  </div>
+  <div class="project-grid">
+    {% assign projects = site.projects | sort: 'order' %}
+    {% for project in projects %}
+    <a class="project-card" href="{{ project.url | relative_url }}">
+      {% if project.cover %}<img src="{{ project.cover | relative_url }}" alt="{{ project.title }}" loading="lazy">{% endif %}
+      <div class="project-card-body">
+        <span>{{ project.category }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.subtitle }}</p>
+        <small>{{ project.year }} · {{ project.location }}</small>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="contact-band">
+  <h2>Contacto</h2>
+  <p><a href="mailto:hugostatuto@gmail.com">hugostatuto@gmail.com</a> · Barcelona, España</p>
+</section>

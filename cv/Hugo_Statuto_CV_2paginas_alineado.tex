@@ -1,0 +1,296 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+% CV template adapted from Philip Empl's LaTeX CV template (MIT License)
+% Completed for Hugo Statuto using the supplied CV and project portfolio material.
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+\documentclass[10pt,A4,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[default]{raleway}
+\renewcommand*\familydefault{\sfdefault}
+
+\usepackage[a4paper,top=1.0cm,bottom=1.0cm,left=1.0cm,right=1.0cm]{geometry}
+\usepackage{paracol}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikzpagenodes}
+\usetikzlibrary{calc}
+\usepackage{xstring,xifthen}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{fontawesome}
+\usepackage[hidelinks]{hyperref}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{moresize}
+\usepackage{atbegshi}
+
+\pagestyle{empty}
+\setlength{\parindent}{0mm}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+
+%----------------------------------------------------------------------------------------
+% Colors
+%----------------------------------------------------------------------------------------
+\definecolor{maincol}{RGB}{64,64,64}
+\definecolor{darkcol}{RGB}{45,45,45}
+\definecolor{lightcol}{RGB}{245,245,245}
+\definecolor{accentcol}{RGB}{59,77,97}
+\definecolor{tealcol}{RGB}{65,178,170}
+
+\newcommand{\mpwidth}{\linewidth-2\fboxsep}
+\newcommand{\cvtext}[1]{\parbox{\linewidth}{#1}}
+
+% Iconos alineados con el texto en la columna lateral.
+% Se evita \makebox(ancho,alto), porque esa caja fija desplaza la línea base
+% y deja el texto visualmente más bajo que el icono.
+\newcommand{\contacticon}[2]{%
+  \raisebox{-0.12ex}{\fontsize{#2}{#2}\selectfont\textcolor{accentcol}{\csname fa#1\endcsname}}%
+}
+\newcommand{\icon}[3]{\makebox[1.35em][c]{\raisebox{-0.12ex}{\textcolor{#3}{\csname fa#1\endcsname}}}}
+\newcommand{\icontext}[4]{%
+  \noindent\begin{tabular}{@{}>{\centering\arraybackslash}m{1.35em}@{\hspace{4pt}}m{\dimexpr\linewidth-1.35em-4pt\relax}@{}}
+    \contacticon{#1}{#2} & \raggedright\textcolor{#4}{#3}
+  \end{tabular}%
+}
+\newcommand{\iconhref}[5]{%
+  \noindent\begin{tabular}{@{}>{\centering\arraybackslash}m{1.35em}@{\hspace{4pt}}m{\dimexpr\linewidth-1.35em-4pt\relax}@{}}
+    \contacticon{#1}{#2} & \raggedright\href{#4}{\textcolor{#5}{#3}}
+  \end{tabular}%
+}
+\newcommand{\iconemail}[5]{%
+  \noindent\begin{tabular}{@{}>{\centering\arraybackslash}m{1.35em}@{\hspace{4pt}}m{\dimexpr\linewidth-1.35em-4pt\relax}@{}}
+    \contacticon{#1}{#2} & \raggedright\href{mailto:#4}{\textcolor{#5}{#3}}
+  \end{tabular}%
+}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{10pt}%
+  {\Large\bfseries\textcolor{darkcol}{#1}}\\[-2pt]
+  {\color{tealcol}\rule{0.33\linewidth}{1.2pt}}\vspace{4pt}\par
+}
+
+\newcommand{\cvsectionsmall}[1]{%
+  \vspace{8pt}%
+  {\large\bfseries\textcolor{darkcol}{#1}}\\[-2pt]
+  {\color{tealcol}\rule{0.28\linewidth}{1.0pt}}\vspace{3pt}\par
+}
+
+\newcommand{\cvskill}[3]{%
+  \begin{tabular*}{\linewidth}{p{0.68\linewidth} r}
+    \textcolor{black}{\textbf{#1}} & \textcolor{maincol}{#2}\\
+  \end{tabular*}%
+  \begin{tikzpicture}[scale=1,rounded corners=2pt,very thin]
+    \fill[lightcol] (0,0) rectangle (\linewidth,0.11);
+    \fill[tealcol] (0,0) rectangle (#3\linewidth,0.11);
+  \end{tikzpicture}\vspace{4pt}
+}
+
+\newcommand{\cvevent}[4]{%
+  \vspace{4pt}
+  \begin{tabular*}{\linewidth}{p{0.66\linewidth} r}
+    \textbf{#2} & \colorbox{accentcol}{\makebox[0.25\linewidth]{\textcolor{white}{\textbf{#1}}}}\\
+    \textcolor{maincol}{#3} & \\
+  \end{tabular*}\vspace{2pt}
+  \cvtext{#4}\vspace{8pt}\par
+}
+
+\newcommand{\cvmetaevent}[4]{%
+  \textbf{#1}\par
+  \ifthenelse{\isempty{#2}}{}{\textcolor{black}{#2}\par}
+  \ifthenelse{\isempty{#3}}{}{\textcolor{maincol}{#3}\par}
+  \ifthenelse{\isempty{#4}}{}{\footnotesize #4\par}
+  \vspace{8pt}
+}
+
+\newcommand\Header[1]{%
+\begin{tikzpicture}[remember picture,overlay]
+\fill[accentcol]
+  (current page.north west) -- (current page.north east) --
+  ([yshift=50pt]current page.north east|-current page text area.north east) --
+  ([yshift=50pt,xshift=-3cm]current page.north|-current page text area.north) --
+  ([yshift=10pt,xshift=-5cm]current page.north|-current page text area.north) --
+  ([yshift=10pt]current page.north west|-current page text area.north west) -- cycle;
+\node[font=\sffamily\bfseries\color{white},anchor=west,xshift=0.7cm,yshift=-0.32cm]
+  at (current page.north west) {\fontsize{12}{12}\selectfont #1};
+\end{tikzpicture}%
+}
+
+\newcommand\Footer[1]{%
+\begin{tikzpicture}[remember picture,overlay]
+\fill[lightcol]
+  (current page.south east) -- (current page.south west) --
+  ([yshift=-80pt]current page.south east|-current page text area.south east) --
+  ([yshift=-80pt,xshift=-6cm]current page.south|-current page text area.south) --
+  ([xshift=-2.5cm,yshift=-10pt]current page.south|-current page text area.south) --
+  ([yshift=-10pt]current page.south east|-current page text area.south east) -- cycle;
+\node[yshift=0.32cm,xshift=9cm] at (current page.south) {\fontsize{10}{10}\selectfont\textbf{#1}};
+\end{tikzpicture}%
+}
+
+% Replace when the GitHub Pages portfolio is published.
+\newcommand{\portfolioURL}{https://usuario.github.io/portfolio-hugo-statuto/}
+
+\begin{document}
+
+\AtBeginShipoutFirst{\Header{CV Ejecutivo}\Footer{1}}
+\AtBeginShipout{\AtBeginShipoutAddToBox{\Header{CV Ejecutivo}\Footer{\thepage}}}
+
+\columnratio{0.31}
+\setlength{\columnsep}{1.6em}
+\setlength{\columnseprule}{3pt}
+\colseprulecolor{lightcol}
+
+\begin{paracol}{2}
+
+%========================================================================================
+% LEFT COLUMN
+%========================================================================================
+\begin{leftcolumn}
+\vspace*{1.1cm}
+\begin{center}
+  \includegraphics[width=0.72\linewidth]{resources/image.jpg}\\[6pt]
+  {\LARGE\bfseries\textcolor{darkcol}{HUGO STATUTO}}\\[2pt]
+  {\small\textcolor{maincol}{Arquitecto | Jefe de Obra Senior}}\\
+  {\small\textcolor{maincol}{Project \& Construction Management}}
+\end{center}
+
+\cvsectionsmall{Contacto}
+\iconemail{Envelope}{14}{hugostatuto@gmail.com}{hugostatuto@gmail.com}{black}\\[5pt]
+\icontext{MobilePhone}{14}{+34 638 187 907}{black}\\[5pt]
+\icontext{MapMarker}{14}{Barcelona, España}{black}\\[5pt]
+\iconhref{Globe}{14}{Portfolio visual}{\portfolioURL}{black}\\[2pt]
+{\scriptsize\textcolor{maincol}{Actualizar esta URL cuando se publique GitHub Pages.}}
+
+\cvsectionsmall{Perfil clave}
+\footnotesize
+\begin{itemize}
+  \item Dirección de obra y coordinación de equipos.
+  \item Planificación, contratación y control económico.
+  \item Rehabilitación integral y cambio de uso.
+  \item Edificación residencial, retail, oficinas y equipamientos.
+  \item Demoliciones industriales y obras con elevada complejidad técnica.
+  \item Tramitación de licencias, entrega de activos y postventa.
+\end{itemize}
+
+\cvsectionsmall{Herramientas}
+\footnotesize
+\begin{itemize}
+  \item Presto, Menfis.
+  \item Business Center, Navision.
+  \item AutoCAD, Revit, SketchUp.
+  \item Microsoft Project.
+  \item Ofimática / Paquete Office.
+\end{itemize}
+
+\cvsectionsmall{Formación}
+\cvmetaevent{Arquitecto}{UM Buenos Aires}{Argentina}{Licenciado como arquitecto.}
+\cvmetaevent{Postgrado en Patologías de la Construcción}{UBA}{Argentina}{Diagnóstico de situaciones existentes, patologías habituales, actuaciones preventivas y mantenimiento de la obra finalizada.}
+
+\end{leftcolumn}
+
+%========================================================================================
+% RIGHT COLUMN PAGE 1
+%========================================================================================
+\begin{rightcolumn}
+\vspace*{1.1cm}
+
+{\Huge\bfseries\textcolor{accentcol}{Hugo Statuto}}\\[-1pt]
+{\Large\bfseries\textcolor{darkcol}{Arquitecto | Jefe de Obra Senior}}\\[4pt]
+{\large\textcolor{maincol}{Project \& Construction Management}}\\[8pt]
+
+\cvsection{Perfil profesional}
+\small
+Arquitecto y jefe de obra senior con más de 20 años de experiencia en edificación, rehabilitación, demolición, residencial, retail, oficinas, centros comerciales y edificios singulares. Perfil orientado a la gestión integral de obras complejas: planificación, contratación, coordinación de industriales, seguimiento técnico-económico, tramitación administrativa, control de calidad, seguridad, entrega de activos y postventa.
+
+\cvsection{Experiencia profesional}
+
+\cvevent{2025--2026}{Jefe de Obra}{ONILSA | Antigua Nave FLEX, Esparreguera, Barcelona}{Demolición total de una nave industrial emblemática, con edificaciones anexas y soleras existentes. Obra de aproximadamente 34.000 m\textsuperscript{2}, incluyendo unos 20.000 m\textsuperscript{2} de placas de fibrocemento con amianto. Cliente: Madigon SPV 2024, S.L.}
+
+\cvevent{2025}{Jefe de Obra}{ITERCON, Grupo Cyclus | CPD GISS, Soria}{Construcción de la nueva sede del Centro de Procesamiento de Datos de la Gerencia de Informática de la Seguridad Social. Infraestructura tecnológica de más de 37.000 m\textsuperscript{2}, 3 plantas, 6 salas TIT, 173 plazas de aparcamiento y potencia total de 6 MW. Cliente: GISS.}
+
+\cvevent{2023--2025}{Jefe de Obra Senior}{FLULLE | Casa Tecla Sala, Barcelona}{Rehabilitación de edificio protegido y catalogado, considerado el primer edificio racionalista de Barcelona. Proyecto de casi 7.000 m\textsuperscript{2}, 11 plantas de oficinas, terrazas y zonas ajardinadas, reconvertido en espacio de trabajo corporativo. Cliente: Zurich Insurance Group.}
+
+\cvevent{2022--2023}{Jefe de Obra}{INGENIBO Projects | Rosselló 33, Barcelona}{Reforma integral de edificio de oficinas con afectación estructural para su transformación en residencia geriátrica de alto standing. Gestión de obra, contratación, dirección y control de trabajos. Cliente: MGS Seguros y Reaseguros S.A.}
+
+\cvevent{2012--2021}{Jefe de Obra / Dirección Técnica}{Grupo CHOUSE S.L. | Promociones propias, Barcelona}{Responsable técnico de apoyo al grupo patrimonial, inmobiliario y constructor. Elaboración de proyectos arquitectónicos y de actividad, tramitación y seguimiento de licencias, contratación, dirección y control de obras, análisis de viabilidad, negociación de adquisiciones, entrega de activos y gestión postventa.}
+
+\end{rightcolumn}
+
+\newpage
+
+%========================================================================================
+% LEFT COLUMN PAGE 2
+%========================================================================================
+\begin{leftcolumn}
+\vspace*{1.0cm}
+\cvsectionsmall{Sectores}
+\footnotesize
+\begin{itemize}
+  \item Industrial y demolición.
+  \item Centros de datos e infraestructura técnica.
+  \item Rehabilitación de edificios protegidos.
+  \item Residencial y promociones inmobiliarias.
+  \item Retail, oficinas y centros comerciales.
+  \item Residencias geriátricas y cambio de uso.
+\end{itemize}
+
+\cvsectionsmall{Responsabilidades habituales}
+\footnotesize
+\begin{itemize}
+  \item Organización diaria de obra y seguimiento de producción.
+  \item Coordinación de industriales, proveedores y dirección facultativa.
+  \item Control de plazos, certificaciones, costes y desviaciones.
+  \item Revisión técnica de soluciones constructivas.
+  \item Gestión documental, licencias y relación con administraciones.
+  \item Control de calidad, seguridad y entrega final.
+\end{itemize}
+
+\cvsectionsmall{Proyectos destacados}
+\footnotesize
+\begin{itemize}
+  \item Antigua Nave FLEX: demolición industrial de gran escala.
+  \item CPD GISS: infraestructura tecnológica crítica.
+  \item Casa Tecla Sala: rehabilitación de edificio protegido.
+  \item Rosselló 33: cambio de uso con afectación estructural.
+  \item Mas Balmanya: 127 viviendas, locales y aparcamientos.
+  \item IKEA Badalona y Nassica Factory: retail y centros comerciales.
+\end{itemize}
+
+\cvsectionsmall{Portfolio}
+\footnotesize
+Este CV está pensado para acompañarse de un portfolio visual online con fichas de proyecto y selección fotográfica de obra.\\[4pt]
+\iconhref{Globe}{14}{\portfolioURL}{\portfolioURL}{black}
+\end{leftcolumn}
+
+%========================================================================================
+% RIGHT COLUMN PAGE 2
+%========================================================================================
+\begin{rightcolumn}
+\vspace*{1.0cm}
+\cvsection{Experiencia anterior seleccionada}
+
+\cvevent{2008--2010}{Jefe de Obra}{SACYR S.A.U. | Urb. Mas Balmanya, Sant Feliu de Guíxols}{Construcción de 127 viviendas, locales y aparcamientos de obra nueva sobre el antiguo camping del municipio. Participación desde los movimientos de tierra hasta la entrega y postventa. Cliente: Vallehermoso S.L.U.}
+
+\cvevent{2006--2007}{Jefe de Obra}{BAILEN 99 S.A. | Residencia geriátrica, Tarragona}{Reforma integral del antiguo Hospital de la Cruz Roja, situado en zona arqueológica del antiguo Tarraco, para su transformación en residencia geriátrica de 189 camas. Cliente: Grupo Bastón de Oro.}
+
+\cvevent{2005--2006}{Jefe de Obra}{SACRESA | Urbanización Valleslona, Barcelona}{Construcción de conjunto residencial de 80 viviendas y aparcamientos de obra nueva en Santa Perpètua de Mogoda. Participación en todas las etapas del desarrollo de la obra. Cliente: Sacresa Promotora Inmobiliaria.}
+
+\cvevent{2002--2005}{Project \& Construction Management}{EC Harris España, ex Gabinete de Ingeniería | Retail y centros comerciales}{Ampliación de IKEA Badalona, incluyendo centro comercial Montigalà y reforma de restaurantes para público y personal. Renovación del centro comercial y de ocio Nassica Factory en Getafe. Clientes: IKEA España AB y Pillar Properties.}
+
+\cvsection{Síntesis profesional}
+\small
+La trayectoria combina experiencia técnica de obra, coordinación operativa y visión global del ciclo inmobiliario: desde el análisis de viabilidad, proyecto y licencias hasta la contratación, ejecución, entrega y postventa. Especialmente destacable en proyectos con elevada exigencia técnica, patrimonial, logística o de coordinación entre múltiples agentes.
+
+\vfill
+\begin{center}
+{\scriptsize\textcolor{maincol}{Documento preparado para acompañar un portfolio visual de obras en GitHub Pages.}}
+\end{center}
+
+\end{rightcolumn}
+\end{paracol}
+
+\end{document}
