@@ -32,7 +32,7 @@ title: Portfolio visual
     <h2>Proyectos destacados</h2>
   </div>
   <div class="project-grid">
-    {% assign projects = site.projects | sort: 'order' %}
+    {% assign projects = site.data.projects | sort: 'order' %}
     {% for project in projects %}
     <a class="project-card" href="{{ project.url | relative_url }}">
       {% if project.cover %}<img src="{{ project.cover | relative_url }}" alt="{{ project.title }}" loading="lazy">{% endif %}

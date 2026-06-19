@@ -1,0 +1,90 @@
+- title: Antigua Nave FLEX
+  subtitle: Demolición industrial y gestión de fibrocemento con amianto
+  year: 2025–2026
+  location: Esparreguera, Barcelona
+  category: Demolición industrial
+  cover: /assets/img/projects/antigua-nave-flex/antigua-nave-flex-01.jpg
+  order: 1
+  slug: antigua-nave-flex
+  url: /proyectos/antigua-nave-flex/
+- title: CPD GISS Soria
+  subtitle: Centro de Procesamiento de Datos de la Seguridad Social
+  year: '2025'
+  location: Soria
+  category: Infraestructura tecnológica
+  cover: /assets/img/projects/cpd-giss-soria/cpd-giss-soria-31.jpg
+  order: 2
+  slug: cpd-giss-soria
+  url: /proyectos/cpd-giss-soria/
+- title: Casa Tecla Sala
+  subtitle: Rehabilitación de edificio protegido en Barcelona
+  year: 2023–2025
+  location: Casp 26, Barcelona
+  category: Rehabilitación / oficinas
+  cover: /assets/img/projects/casa-tecla-sala/casa-tecla-sala-02.jpg
+  order: 3
+  slug: casa-tecla-sala
+  url: /proyectos/casa-tecla-sala/
+- title: Rosselló 33
+  subtitle: Reforma integral para residencia geriátrica
+  year: 2022–2023
+  location: Barcelona
+  category: Reforma integral / geriátrico
+  cover: /assets/img/projects/rossello-33/rossello-33-10.jpg
+  order: 4
+  slug: rossello-33
+  url: /proyectos/rossello-33/
+- title: Urbanización Mas Balmanya
+  subtitle: 127 viviendas, locales y aparcamientos
+  year: 2008–2010
+  location: Sant Feliu de Guíxols, Girona
+  category: Obra nueva residencial
+  cover: /assets/img/projects/mas-balmanya/mas-balmanya-20.jpg
+  order: 5
+  slug: mas-balmanya
+  url: /proyectos/mas-balmanya/
+- title: Urbanización Valleslona
+  subtitle: 80 viviendas y aparcamientos
+  year: 2005–2006
+  location: Santa Perpètua de la Mogoda, Barcelona
+  category: Obra nueva residencial
+  cover: /assets/img/projects/urbanizacion-valleslona/urbanizacion-valleslona-57.jpg
+  order: 6
+  slug: urbanizacion-valleslona
+  url: /proyectos/urbanizacion-valleslona/
+- title: IKEA Badalona
+  subtitle: Ampliación de tienda y restaurantes
+  year: 2002–2005
+  location: Badalona, Barcelona
+  category: Retail
+  cover: /assets/img/projects/ikea-badalona/ikea-badalona-16.jpg
+  order: 7
+  slug: ikea-badalona
+  url: /proyectos/ikea-badalona/
+- title: Nassica Factory
+  subtitle: Renovación de centro comercial y de ocio
+  year: 2002–2005
+  location: Getafe, Madrid
+  category: Retail / centro comercial
+  cover: /assets/img/projects/nassica-factory/nassica-factory-40.jpg
+  order: 8
+  slug: nassica-factory
+  url: /proyectos/nassica-factory/
+- title: Grupo Chouse
+  subtitle: Dirección técnica y coordinación de obras
+  year: 2012–2021
+  location: Barcelona
+  category: Promociones propias / dirección técnica
+  cover: /assets/img/projects/grupo-chouse/grupo-chouse-63.jpg
+  order: 9
+  slug: grupo-chouse
+  url: /proyectos/grupo-chouse/
+- title: Obras en Argentina
+  subtitle: Remodelación, dirección de obra y adecuación de edificios
+  year: Etapa anterior
+  location: Argentina
+  category: Rehabilitación y obras varias
+  cover: /assets/img/projects/obras-argentina/obras-argentina-72.jpg
+  order: 10
+  slug: obras-argentina
+  url: /proyectos/obras-argentina/

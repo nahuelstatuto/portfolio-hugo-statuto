@@ -42,3 +42,10 @@ baseurl: ""
 ## Editar un proyecto
 
 Cada proyecto está en `_projects/`. Se puede modificar título, descripción, cliente, empresa, cargo, año y galería desde el encabezado YAML de cada archivo.
+
+
+## Nota sobre enlaces de proyectos
+
+Esta versión usa páginas físicas en `proyectos/<slug>/index.html` y una lista de proyectos en `_data/projects.yml`. Es más robusta en GitHub Pages que depender de una colección personalizada `_projects`.
+
+Si ya tienes una versión publicada, sube esta versión completa sustituyendo los archivos anteriores. Después espera 1–3 minutos y fuerza recarga del navegador con Ctrl+F5.
